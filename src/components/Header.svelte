@@ -12,6 +12,11 @@
 </header>
 
 <style>
+
+	header {
+		background: rgb(242, 252, 255)
+	}
+	
 	.wordmark {
 		max-width: 14em;
 		margin: 0 auto;

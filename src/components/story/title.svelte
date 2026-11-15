@@ -29,7 +29,7 @@
 </script>
 
 <div class="outer-container">
-	<h1 class="title">Who's in a name? [tk]</h1>
+	<h1 class="title">Who's in a name?</h1>
 	<div class="text-container">
 		{#each text as content, i}
 			{#if i > 0}
@@ -50,6 +50,7 @@
 		display: flex;
 		flex-direction: column;
 		padding: 8%;
+		padding-top: 4%;
 		padding-bottom: 2%;
 	}
 
