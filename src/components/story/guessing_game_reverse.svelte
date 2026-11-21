@@ -23,7 +23,7 @@
 	const textByRound = [
 		{
 			"title": '"Let\'s grab pizza!" your friend says.',
-			"sub": "One of these stores—Carolyn's, Tony's, or Gary's—is far more likely than the others to be a pizzeria. Which is it?"
+			"sub": "One of these stores—Carolyn's, Tony's, or Gary's—is far more likely than the others to be a pizzeria.<br><br>Which is it?"
 		},
 		{
 			"title": '"Then, I need to make a quick stop at the hardware store."',
@@ -47,7 +47,7 @@
 	]
 
 	const revealText = [
-		"Tony's is by far more likely than Carolyn's or Bruce's to be a pizzeria."
+		"Tony's is by far more likely than Carolyn's or Gary's to be a pizzeria."
 	]
 	function incrementRound() {
 		if (currentRound<2) currentRound+=1
@@ -122,7 +122,9 @@
 
 .title-text {
     font-family: var(--font-sans);
+	/* font-family: "Carnaby Street"; */
     position: absolute;
+	font-size: xx-large;
     top: 6%;
     width: 100%;
     text-align: center;
@@ -149,11 +151,13 @@ p.next:hover {
 .subtitle-text {
     font-family: var(--font-sans);
     position: absolute;
-    top: 16%;
+    top: 17%;
     width: 100%;
     text-align: center;
     font-weight: 500;
     z-index: 20;
+	font-size: medium;
+
 }
 
 .street-container {
@@ -161,7 +165,7 @@ p.next:hover {
     width: 100svw;
     position: relative;
     overflow: hidden;
-    background: rgb(242, 252, 255);
+    background: rgb(255, 250, 245);
 }
 
 .buildings-container {
@@ -191,7 +195,7 @@ p.next:hover {
     font-family: var(--font-sans);
     text-align: center;
 	position: absolute;
-	bottom: 63%;
+	bottom: 61%;
 }
 
 /* Building images */
@@ -246,8 +250,8 @@ p.next:hover {
     border-bottom: 1px solid #160b03;
     background: repeating-linear-gradient(
         -65deg,
-        #fffaf6 0,
-        #fffaf6 250px,
+        #fde7d6 0,
+        #fde7d6 250px,
         #160b03 250px,
         #160b03 251px
     );
