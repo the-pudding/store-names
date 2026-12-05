@@ -7,5 +7,9 @@ export default [
 		"id": "1te65h_nywgXVAzvV-9E5fmHGblcKvctf_cNZgeam9Tk",
 		"gid": "0",
 		"filepath": "src/data/test.csv"
+	},
+	{
+		"id": "1CGlgus_jP3zoV14peQa4Szlk_jStY-BzjDx5AQg9jLo",
+		"filepath": "src/data/story-new.json"
 	}
 ]

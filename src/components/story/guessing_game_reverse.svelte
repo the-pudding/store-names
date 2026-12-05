@@ -165,7 +165,7 @@ p.next:hover {
     width: 100svw;
     position: relative;
     overflow: hidden;
-    background: rgb(255, 254, 252);
+    background: rgb(255, 255, 255);
 }
 
 .buildings-container {
