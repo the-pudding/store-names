@@ -1,7 +1,7 @@
 
 <script>
 	import Scrolly from "$components/helpers/Scrolly.svelte";
-	import copy from "$data/story.json";
+	import copy from "$data/story-new.json";
 	import data from "$data/industry_by_gender.csv";
 	import {
 		scaleLinear,
@@ -99,7 +99,7 @@
 				grid_y: gridY(i),
 				pct_female: d.pct_female,
 				x: scaledX,
-				y: height * 0.45,
+				y: height * 0.48,
 				size: d.total_names
 			};
 		});
@@ -107,7 +107,7 @@
 		const sim = forceSimulation(dataPoints)
 			.force("x", forceX((d) => d.x).strength(2))
 			.force("y", forceY((d) => d.y).strength(0.1))
-			.force("collide", forceCollide(storeWidth * 0.38).iterations(3))
+			.force("collide", forceCollide(storeWidth * 0.4).iterations(3))
 			.alphaDecay(0.02)
 			.stop();
 
@@ -136,7 +136,7 @@
 	/*** SCROLL POSITIONS ***/
 	const stepPositions = [
 		"center", "center", "center", "center",
-		"right", "center", "center", "right",
+		"middle-right", "middle-right", "right", "right",
 		"right", "right"
 	];
 
@@ -144,12 +144,12 @@
 	const highlight_key = [
 		[],
 		[],
-		["pet", "child_care"],
-		["auto_retail_service", "garden_center", "hardware", "home_improvement"],
+		["hair_salon", "barber"],
 		["garden_center", "florist"],
 		["restaurant"],
 		["pizzeria", "bar", "restaurant"],
 		["restaurant", "diner", "coffee", "bakery"],
+		["furniture_and_home", "antique and vintage"],
 		["furniture_and_home", "antique and vintage"],
 		[]
 	];
@@ -168,7 +168,7 @@ const highlightY = $derived.by(() => {
 	}
 
 	const boxSize = storeWidth * 0.9;
-	const gap = 2;
+	const gap = 50;
 	const collisionDistance = boxSize + gap;
 
 	const minY = margin.top + boxSize / 2;
@@ -438,10 +438,10 @@ const highlightY = $derived.by(() => {
 								class:highlighted={currentHighlights.includes(point.category)}
 								style="left: {point.x}px; top: -5px;"
 							>	
-								<p>
+								<!-- <p>
 									{@html (displayNames[point.category] ?? point.category).replaceAll("_", "<br>")}
-								</p>								
-								<p>{Number(point.pct_female).toFixed(1)}%<br>{Number(point.pct_female) > 50 ? "female" : "male" }</p>
+								</p>								 -->
+								<p>{Number(point.pct_female) > 50 ? Number(point.pct_female).toFixed(1) :  100-Number(point.pct_female).toFixed(1)}%<br>{Number(point.pct_female) > 50 ? "female" : "male" }</p>
 							</div>
 						{/each}
 					</div>
@@ -467,7 +467,7 @@ const highlightY = $derived.by(() => {
 							class:beeswarm={!showGrid}
 							class:static={showGrid}
 							class:highlighted={currentHighlights.includes(point.category)}
-							class:off={currentId > 1 && currentId < filteredStages.length - 1 && !currentHighlights.includes(point.category)}
+							class:off={currentId > 1 && currentId < filteredStages.length && !currentHighlights.includes(point.category)}
 							style="
 								--store-width: {storeWidth}px;
 								--offset-y: {showGrid ? 0 : highlightY[i] - point.y}px;
@@ -553,7 +553,7 @@ const highlightY = $derived.by(() => {
 		height: 100%;
 		position: absolute;
 		font-family: "Atlas Grotesk";
-		font-size: 14px;
+		font-size: 12px;
 		/* font-weight:600 */
 
 	}
@@ -622,7 +622,7 @@ const highlightY = $derived.by(() => {
 	}
 
 	.store.off {
-		opacity: 0.035;
+		opacity: 0.05;
 	}
 
 	.store.highlighted {
@@ -633,7 +633,7 @@ const highlightY = $derived.by(() => {
 	/* Enlarge on scroll highlight OR hover. */
 	.store.beeswarm.highlighted .building,
 	.store.beeswarm:hover .building {
-		transform: scale(1.875);
+		transform: scale(1.9);
 	}
 
 	.store.beeswarm:hover {
@@ -707,8 +707,15 @@ const highlightY = $derived.by(() => {
 		justify-content: center;
 	}
 
+
 	.scrolly-outer.right {
 		justify-content: flex-end;
+	}
+
+	.scrolly-outer.middle-right {
+		/* justify-content: flex-end; */
+		margin-left: 15%;
+		justify-content: center;
 	}
 
 	.scrolly-outer.left {
@@ -726,7 +733,7 @@ const highlightY = $derived.by(() => {
 
 	.step.active {
 		opacity: 1;
-		background: rgba(255, 255, 255, 0.939);
+		background: rgba(255, 255, 255, 0.969);
 		align-items: center;
 		border: 2px solid black;
 	}
@@ -735,18 +742,19 @@ const highlightY = $derived.by(() => {
 		opacity: 0;
 	}
 
-	.step.active.center {
-		border-radius: 0.5em;
+	.step.active.center,
+	.step.active.middle-right {
+		border-radius: 0.25em;
 		text-align: center;
 	}
 
 	.step.active.right {
-		border-radius: 0.5em 0 0 0.5em;
+		border-radius: 0.25em 0 0 0.25em;
 		text-align: right;
 	}
 
 	.step.active.left {
-		border-radius: 0 0.5em 0.5em 0;
+		border-radius: 0 0.25em 0.25em 0;
 		text-align: left;
 	}
 
@@ -754,6 +762,8 @@ const highlightY = $derived.by(() => {
 		color: rgb(25, 25, 25);
 		max-width: 20vw;
 		font-size: large;
+		font-family: "Atlas Grotesk";
+
 	}
 
 	/* Smaller screens */
