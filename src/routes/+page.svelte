@@ -8,7 +8,6 @@
 	import copy from "$data/copy.json";
 	import version from "$utils/version.js";
 	import Street from "../components/story/street-testing.svelte";
-	import Game from "../components/story/guessing-game.svelte";
 	import GameReverse from "../components/story/guessing_game_reverse.svelte";
     import { tick } from "svelte";
 
@@ -42,7 +41,7 @@
 	}
 </script>
 <Meta {title} {description} {url} {preloadFont} {keywords} />
-<GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse>
+<GameReverse sendIntroCompleteStatus={handleStatus}></GameReverse> -->
 {#if passIntro}
 	<div bind:this={titleSection}>
 		<Title />
